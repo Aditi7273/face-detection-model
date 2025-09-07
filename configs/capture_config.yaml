@@ -1,0 +1,5 @@
+camera_id: 0          # change if you have multiple cameras
+mirror_preview: true  # mirror the live preview
+save_outputs: true
+save_dir: "app/static/captures"
+draw_time_ms: true

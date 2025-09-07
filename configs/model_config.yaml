@@ -1,0 +1,24 @@
+preprocessing:
+  target_size: [160, 160]     # or 112/224 depending on your encoder
+  use_rgb: true               # keep RGB for modern embeddings
+  lowlight_gray_fallback: true
+  lowlight_threshold: 60      # mean grayscale brightness threshold
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+  pad_ratio: 0.15             # expand bbox slightly before crop
+quality:
+  min_face_size: 80           # min bbox side in pixels
+  blur_var_threshold: 80.0    # Laplacian variance; < threshold => blurry
+  min_brightness: 35
+  max_brightness: 220
+  allow_occlusion: false      # if true, don't hard-reject masked faces
+liveness:
+  enable: true
+  ear_threshold: 0.21         # eye aspect ratio blink threshold
+  ear_consec_frames: 3        # frames below threshold to count as blink
+temporal_smoothing:
+  enable: true
+  window_size: 7              # frames
+  vote_strategy: "avg"        # "avg" or "majority"
+matching:
+  cosine_threshold: 0.35      # tune with your embeddings; 0.3–0.5 common
